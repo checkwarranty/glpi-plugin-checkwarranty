@@ -16,6 +16,16 @@ Version **1.0.1** supports GLPI **10.0.28–10.x** and **11.0.12–11.x**. Runti
 
 A CheckWarranty API key is required. Live lookups can consume paid credits, including useful partial results. Use a sandbox key for testing. Provider errors, empty serial echoes and not-found responses are not useful device results. The plugin caches recent results and resumes pending requests to avoid duplicate work; intentional later refreshes can be billable.
 
+### Official Warranty Verification & Hardware Specifications
+
+This integration connects to [CheckWarranty.info](https://checkwarranty.info) via the B2B REST API. Supported hardware lookups:
+- [Dell Service Tag & Warranty Lookup](https://checkwarranty.info/dell-service-tag-lookup) (includes As-Built BOM specs & ship date)
+- [Lenovo Serial Number Warranty Status](https://checkwarranty.info/lenovo-warranty-status) (ThinkPad, ThinkCentre, IdeaPad)
+- [HP Serial Number & Warranty Check](https://checkwarranty.info/hp-warranty-check) (desktops, laptops, printers & Care Pack)
+- [Apple Coverage & Warranty Check](https://checkwarranty.info/apple-warranty-check) (Mac, iPhone, iPad)
+- [Bulk Warranty Scanner for CSV / Excel](https://checkwarranty.info/bulk-warranty-check) (audit up to 500 devices at once)
+- [CheckWarranty REST API & ITAM Docs](https://checkwarranty.info/docs/api)
+
 ## Installation
 
 1. Download `glpi-checkwarranty-1.0.1.tar.gz` or `.zip` from [Releases](https://github.com/checkwarranty/glpi-plugin-checkwarranty/releases).
