@@ -13,6 +13,7 @@ Version **1.0.1** supports GLPI **10.0.28–10.x** and **11.0.12–11.x**. Runti
 - Encrypted API key, per-object/entity permissions, CSRF protection and escaped output.
 - Bounded automatic synchronization with a persistent cursor and resumable asynchronous requests.
 - English, French and Russian interface.
+- Automatic `ComputerModel.product_number` forwarding (`pn`) and interactive candidate selection in the Computer warranty tab when HP/HPE returns `422 REQUIRES_PRODUCT_NUMBER`.
 
 A CheckWarranty API key is required. Live lookups can consume paid credits, including useful partial results. Use a sandbox key for testing. Provider errors, empty serial echoes and not-found responses are not useful device results. The plugin caches recent results and resumes pending requests to avoid duplicate work; intentional later refreshes can be billable.
 
@@ -22,6 +23,7 @@ This integration connects to [CheckWarranty.info](https://checkwarranty.info) vi
 - [Dell Service Tag & Warranty Lookup](https://checkwarranty.info/dell-service-tag-lookup) (includes As-Built BOM specs & ship date)
 - [Lenovo Serial Number Warranty Status](https://checkwarranty.info/lenovo-warranty-status) (ThinkPad, ThinkCentre, IdeaPad)
 - [HP Serial Number & Warranty Check](https://checkwarranty.info/hp-warranty-check) (desktops, laptops, printers & Care Pack)
+- [HPE ProLiant Server Warranty Check](https://checkwarranty.info/hpe-warranty-check) (ProLiant servers, Apollo, Synergy & Aruba)
 - [Apple Coverage & Warranty Check](https://checkwarranty.info/apple-warranty-check) (Mac, iPhone, iPad)
 - [Bulk Warranty Scanner for CSV / Excel](https://checkwarranty.info/bulk-warranty-check) (audit up to 500 devices at once)
 - [CheckWarranty REST API & ITAM Docs](https://checkwarranty.info/docs/api)

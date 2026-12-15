@@ -31,11 +31,18 @@ class PluginCheckwarrantyComputer extends CommonGLPI
             return false;
         }
         $state = PluginCheckwarrantySync::get($id);
-        $result = ($state['serial'] ?? '') === ($item->fields['serial'] ?? '') ? json_decode($state['payload'] ?? '', true) : null;
+        $rawResult = ($state['serial'] ?? '') === ($item->fields['serial'] ?? '') ? json_decode($state['payload'] ?? '', true) : null;
+        $candidateProducts = is_array($rawResult)
+            ? PluginCheckwarrantyResult::normalizeCandidateProducts($rawResult['candidateProducts'] ?? [])
+            : [];
+        $result = is_array($rawResult) && (!empty($rawResult['warranty']) || !empty($rawResult['specs']))
+            ? $rawResult
+            : null;
         $labels = [
             'completed' => __('Completed', 'checkwarranty'),
             'pending' => __('Pending', 'checkwarranty'),
             'not_found' => __('No data', 'checkwarranty'),
+            'requires_pn' => __('Product Number required', 'checkwarranty'),
             'error' => __('Transport error', 'checkwarranty'),
             'failed' => __('Lookup failed', 'checkwarranty'),
             'storage_error' => __('Storage retry pending', 'checkwarranty'),
@@ -44,6 +51,8 @@ class PluginCheckwarrantyComputer extends CommonGLPI
         TemplateRenderer::getInstance()->display('@checkwarranty/computer.html.twig', [
             'computer' => $item->fields,
             'result' => $result,
+            'candidate_products' => $candidateProducts,
+            'requires_pn' => ($state['state'] ?? '') === 'requires_pn',
             'state' => $labels[$state['state'] ?? ''] ?? __('Not recorded', 'checkwarranty'),
             'can_refresh' => $item->can($id, UPDATE) && ($exists ? $infocom->can($infocom->getID(), UPDATE) : Session::haveRight('infocom', CREATE)),
             'action' => Plugin::getWebDir('checkwarranty') . '/front/computer.form.php',

@@ -126,4 +126,42 @@ class PluginCheckwarrantyResult
         $current['specs'] = $current['specs'] + ($previous['specs'] ?? []);
         return $current;
     }
+
+    /**
+     * Normalize unique candidate products returned by REQUIRES_PRODUCT_NUMBER responses.
+     *
+     * @param mixed $raw
+     * @return array<int, array{productNumber: string, productName: string}>
+     */
+    public static function normalizeCandidateProducts($raw): array
+    {
+        if (!is_array($raw)) {
+            return [];
+        }
+        $seen = [];
+        $normalized = [];
+        foreach ($raw as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $pn = is_string($item['productNumber'] ?? null) ? trim($item['productNumber']) : '';
+            if ($pn === '') {
+                continue;
+            }
+            $key = strtoupper($pn);
+            if (isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+            $rawName = is_string($item['productName'] ?? null) ? trim($item['productName']) : '';
+            $normalized[] = [
+                'productNumber' => $pn,
+                'productName' => $rawName !== '' ? $rawName : $pn,
+            ];
+            if (count($normalized) >= 25) {
+                break;
+            }
+        }
+        return $normalized;
+    }
 }

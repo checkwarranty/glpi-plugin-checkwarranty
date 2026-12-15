@@ -1,6 +1,10 @@
 <?php
 define('GLPI_ROOT', __DIR__);
+if (!defined('PLUGIN_CHECKWARRANTY_VERSION')) {
+    define('PLUGIN_CHECKWARRANTY_VERSION', '1.0.1');
+}
 require dirname(__DIR__) . '/inc/result.class.php';
+require dirname(__DIR__) . '/inc/api.class.php';
 
 function expect($actual, $expected, string $message): void
 {
@@ -34,4 +38,14 @@ expect($merged['warranty']['endDate'], '2027-01-05', 'Partial refresh retains ve
 $payload = PluginCheckwarrantyResult::infocomPayload($partial, ['warranty_info' => 'Manual note' . "\n" . '[CheckWarranty] expiry=2027-01-05; SLA=ProSupport']);
 expect(str_contains($payload['warranty_info'], 'expiry=2027-01-05'), true, 'Prior notes retain expiry');
 expect(str_contains($payload['warranty_info'], 'SLA=ProSupport'), true, 'Prior notes retain SLA');
+$candidates = PluginCheckwarrantyResult::normalizeCandidateProducts([
+    ['productNumber' => 'P16927-S01', 'productName' => 'HPE ML30 Gen10'],
+    ['productNumber' => 'p16927-s01', 'productName' => 'Duplicate ignored'],
+    ['productNumber' => '639829-005', 'productName' => 'HP DL380G7'],
+]);
+expect(count($candidates), 2, 'Candidate products normalized and deduplicated');
+expect($candidates[0]['productNumber'], 'P16927-S01', 'First candidate retained');
+expect(PluginCheckwarrantyApi::detectBrand('2M2952039S', 'ProLiant ML30 Gen10', 'Hewlett Packard Enterprise'), 'hpe', 'HPE manufacturer + ProLiant');
+expect(PluginCheckwarrantyApi::detectBrand('2M2952039S'), 'hpe', 'HPE 2M2 prefix');
+expect(PluginCheckwarrantyApi::detectBrand('5CG1234567', 'EliteBook 840 G8', 'HP Inc.'), 'hp', 'HP Inc. remains hp');
 echo "Result contract tests passed\n";

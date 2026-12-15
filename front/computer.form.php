@@ -15,14 +15,16 @@ if ($infocom->getFromDBforDevice('Computer', (int) $computer->getID())) {
 } else {
     Session::checkRight('infocom', CREATE);
 }
-$status = PluginCheckwarrantySync::run($computer, true);
+$pn = trim((string) ($_POST['product_number'] ?? ''));
+$status = PluginCheckwarrantySync::run($computer, true, $pn !== '' ? $pn : null);
 $messages = [
     'completed' => __('Warranty refreshed.', 'checkwarranty'),
     'cached' => __('Recent result reused; no new scan requested.', 'checkwarranty'),
     'pending' => __('Scan pending. Refresh later; no duplicate scan is created.', 'checkwarranty'),
+    'requires_pn' => __('Multiple products match this serial. Select a Product Number below and refresh.', 'checkwarranty'),
     'not_found' => __('No useful device data returned.', 'checkwarranty'),
     'error' => __('Lookup failed. Retry later; completed data is preserved.', 'checkwarranty'),
     'skipped' => __('Serial, manufacturer or API key is missing.', 'checkwarranty'),
 ];
-Session::addMessageAfterRedirect($messages[$status], true, in_array($status, ['error', 'not_found', 'skipped'], true) ? WARNING : INFO);
+Session::addMessageAfterRedirect($messages[$status], true, in_array($status, ['error', 'not_found', 'skipped', 'requires_pn'], true) ? WARNING : INFO);
 Html::back();

@@ -35,7 +35,7 @@ class PluginCheckwarrantyCron extends CommonDBTM
             $status = PluginCheckwarrantySync::run($computer);
             $visited++;
             $updated += $status === 'completed' ? 1 : 0;
-            $requests += in_array($status, ['completed', 'pending', 'error', 'not_found'], true) ? 1 : 0;
+            $requests += in_array($status, ['completed', 'pending', 'error', 'not_found', 'requires_pn'], true) ? 1 : 0;
             $DB->update('glpi_plugin_checkwarranty_configs', ['sync_cursor' => (int) $row['id']], ['id' => 1]);
             if ($requests >= 4 || microtime(true) >= $deadline) {
                 break;

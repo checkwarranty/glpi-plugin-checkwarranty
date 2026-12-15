@@ -11,9 +11,29 @@
     </dl>
   {% else %}<p>{{ __('No useful device data recorded yet.', 'checkwarranty') }}</p>{% endif %}
   {% if can_refresh and computer.serial %}
-    <form method="post" action="{{ action }}">
+    <form method="post" action="{{ action }}" class="mt-3">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="computer_id" value="{{ computer.id }}">
+      {% if requires_pn or candidate_products %}
+        <div class="alert alert-warning mb-2">
+          <p class="mb-2"><strong>{{ __('Multiple HP/HPE products match this serial number. Select or enter a Product Number (PN) to complete lookup:', 'checkwarranty') }}</strong></p>
+          {% if candidate_products %}
+            <div class="mb-2">
+              <label for="cw_candidate_pn" class="form-label">{{ __('Matching products', 'checkwarranty') }}</label>
+              <select id="cw_candidate_pn" name="product_number" class="form-select">
+                {% for candidate in candidate_products %}
+                  <option value="{{ candidate.productNumber }}">{{ candidate.productNumber }} — {{ candidate.productName }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <div class="mb-2">
+              <label for="cw_manual_pn" class="form-label">{{ __('Product Number (PN)', 'checkwarranty') }}</label>
+              <input id="cw_manual_pn" type="text" name="product_number" class="form-control" placeholder="e.g. P16927-S01">
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
       <button class="btn btn-primary" name="check_single" value="1">{{ __('Check / Refresh Warranty with CheckWarranty', 'checkwarranty') }}</button>
       <p>{{ __('Live lookups may consume API credits. Use a sandbox key for testing.', 'checkwarranty') }}</p>
     </form>
