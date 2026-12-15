@@ -2,7 +2,7 @@
 
 Native GLPI plugin for hardware warranty lookup through [CheckWarranty](https://checkwarranty.info), licensed under GPL-3.0-or-later.
 
-Version **1.0.1** supports GLPI **10.0.28–10.x** and **11.0.12–11.x**. Runtime acceptance uses GLPI 10.0.28 and 11.0.12. Catalog submission and moderator approval are separate from a GitHub release; this project does not claim official GLPI approval.
+Version **1.1.0** supports GLPI **10.0.28–10.x** and **11.0.12–11.x**. Runtime acceptance uses GLPI 10.0.28 and 11.0.12. Catalog submission and moderator approval are separate from a GitHub release; this project does not claim official GLPI approval.
 
 ## Features
 
@@ -30,7 +30,7 @@ This integration connects to [CheckWarranty.info](https://checkwarranty.info) vi
 
 ## Installation
 
-1. Download `glpi-checkwarranty-1.0.1.tar.gz` or `.zip` from [Releases](https://github.com/checkwarranty/glpi-plugin-checkwarranty/releases).
+1. Download `glpi-checkwarranty-1.1.0.tar.gz` or `.zip` from [Releases](https://github.com/checkwarranty/glpi-plugin-checkwarranty/releases).
 2. Check the SHA-256 checksum supplied with the release and extract the single `checkwarranty/` directory into GLPI's `plugins/` directory.
 3. Install and activate CheckWarranty in **Setup > Plugins**.
 4. Open its configuration, enter your API key and keep the default HTTPS API endpoint unless using an isolated test service. An empty key field preserves an existing key; the clear checkbox removes it.
@@ -54,7 +54,7 @@ composer validate --strict
 composer lint
 composer test
 php-cs-fixer fix --dry-run --diff
-bash tools/package.sh v1.0.1
+bash tools/package.sh v1.1.0
 bash tests/acceptance/run.sh
 ```
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: CheckWarranty 1.0.1\nReport-Msgid-Bugs-To: support@checkwarranty.info\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPO-Revision-Date: 2026-10-30 00:00+0000\nLast-Translator: CheckWarranty Team <support@checkwarranty.info>\nLanguage-Team: CheckWarranty\n"
+"Project-Id-Version: CheckWarranty 1.1.0\nReport-Msgid-Bugs-To: support@checkwarranty.info\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPO-Revision-Date: 2026-12-15 00:00+0000\nLast-Translator: CheckWarranty Team <support@checkwarranty.info>\nLanguage-Team: CheckWarranty\n"
 
 msgid "API URL"
 msgstr "API URL"

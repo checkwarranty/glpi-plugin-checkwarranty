@@ -1,7 +1,7 @@
 <?php
 define('GLPI_ROOT', __DIR__);
 if (!defined('PLUGIN_CHECKWARRANTY_VERSION')) {
-    define('PLUGIN_CHECKWARRANTY_VERSION', '1.0.1');
+    define('PLUGIN_CHECKWARRANTY_VERSION', '1.1.0');
 }
 require dirname(__DIR__) . '/inc/result.class.php';
 require dirname(__DIR__) . '/inc/api.class.php';

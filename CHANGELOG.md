@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] — 2026-12-15
+
+- Add HPE (`hpe`) manufacturer detection (evaluated before HP) in Computer warranty lookups.
+- Automatically forward `ComputerModel.product_number` as `pn` on single and synchronized lookups.
+- Handle HTTP `422 REQUIRES_PRODUCT_NUMBER` and batch `requires_product_number` responses, exposing an interactive candidate Product Number selector in the Computer warranty tab.
+- Bump `PLUGIN_CHECKWARRANTY_VERSION` (and `User-Agent: CheckWarranty-GLPI/1.1.0`) to `1.1.0`.
+
 ## [1.0.1] — 2026-10-31
 
 - Normalize current B2B API and asynchronous results, including useful partial data.

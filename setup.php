@@ -15,7 +15,7 @@ if (!defined('GLPI_ROOT')) {
     die("Sorry. You can't access this file directly");
 }
 
-define('PLUGIN_CHECKWARRANTY_VERSION', '1.0.1');
+define('PLUGIN_CHECKWARRANTY_VERSION', '1.1.0');
 define('PLUGIN_CHECKWARRANTY_MIN_GLPI', '10.0.28');
 define('PLUGIN_CHECKWARRANTY_MAX_GLPI', '12.0.0');
 
